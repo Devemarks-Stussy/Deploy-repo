@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>Kaung Lin Htet Game Store</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Exo+2:wght@300;400;600;800&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg:        #080c14;
+  --surface:   #0d1525;
+  --card:      #111d30;
+  --border:    #1e2f4a;
+  --cyan:      #00d4ff;
+  --gold:      #ffc947;
+  --mlbb:      #00c6ff;
+  --pubg:      #f5a623;
+  --green:     #00e676;
+  --red:       #ff4757;
+  --text:      #e8f4ff;
+  --muted:     #5a7a9a;
+  --glow-cyan: 0 0 20px rgba(0,212,255,0.35);
+  --glow-gold: 0 0 20px rgba(255,201,71,0.35);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;overflow-x:hidden;}
+body{
+  background:var(--bg);
+  font-family:'Exo 2',sans-serif;
+  color:var(--text);
+  background-image:
+    radial-gradient(ellipse 80% 40% at 50% -10%, rgba(0,212,255,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 30% at 100% 80%, rgba(255,201,71,0.04) 0%, transparent 50%);
+}
+
+/* ── ANIMATED BG GRID ── */
+body::before{
+content:’’;
+position:fixed;inset:0;
+background-image:
+linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+background-size: 40px 40px;
+pointer-events:none;z-index:0;
+}
+
+/* ── HEADER ── */
+header{
+position:sticky;top:0;z-index:200;
+background:rgba(8,12,20,0.95);
+backdrop-filter:blur(16px);
+border-bottom:1px solid var(–border);
+padding:0 16px;
+}
+.header-inner{
+display:flex;align-items:center;justify-content:space-between;
+height:58px;
+}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-icon{
+width:38px;height:38px;
+background:linear-gradient(135deg,#00d4ff,#0066ff);
+border-radius:10px;
+display:flex;align-items:center;justify-content:center;
+font-size:1.1rem;
+box-shadow: var(–glow-cyan);
+position:relative;overflow:hidden;
+}
+.brand-icon::after{
+content:’’;position:absolute;inset:0;
+background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,0.15));
+}
+.brand-text{
+font-family:‘Rajdhani’,sans-serif;
+font-size:1rem;font-weight:700;
+color:var(–text);line-height:1.1;
+}
+.brand-text span{
+display:block;font-size:0.65rem;font-weight:500;
+color:var(–cyan);letter-spacing:2px;text-transform:uppercase;
+}
+.header-right{display:flex;align-items:center;gap:8px;}
+.balance-chip{
+background:var(–card);
+border:1px solid var(–border);
+border-radius:20px;
+padding:5px 12px;
+font-size:0.72rem;font-weight:600;
+color:var(–gold);
+display:flex;align-items:center;gap:5px;
+}
+.notif-btn{
+width:34px;height:34px;border-radius:50%;
+background:var(–card);border:1px solid var(–border);
+display:flex;align-items:center;justify-content:center;
+font-size:0.95rem;cursor:pointer;
+transition:border-color 0.2s;
+}
+.notif-btn:hover{border-color:var(–cyan);}
+
+/* ── NAV TABS ── */
+.nav-tabs{
+display:flex;
+background:var(–surface);
+border-bottom:1px solid var(–border);
+position:sticky;top:58px;z-index:150;
+}
+.nav-tab{
+flex:1;padding:11px 4px;
+text-align:center;
+font-size:0.68rem;font-weight:700;
+letter-spacing:0.8px;text-transform:uppercase;
+color:var(–muted);cursor:pointer;
+border-bottom:2px solid transparent;
+transition:all 0.2s;
+font-family:‘Rajdhani’,sans-serif;
+}
+.nav-tab.active{color:var(–cyan);border-bottom-color:var(–cyan);}
+
+/* ── PAGES ── */
+.page{display:none;position:relative;z-index:1;}
+.page.active{display:block;}
+
+/* ── HERO BANNER ── */
+.hero{
+margin:14px 14px 0;
+border-radius:16px;overflow:hidden;
+position:relative;
+background:linear-gradient(135deg,#0a1628 0%,#0d2040 50%,#0a1628 100%);
+border:1px solid rgba(0,212,255,0.2);
+padding:22px 20px;
+box-shadow:0 0 40px rgba(0,212,255,0.08);
+}
+.hero::before{
+content:’’;position:absolute;
+top:-30px;right:-30px;
+width:150px;height:150px;
+background:radial-gradient(circle,rgba(0,212,255,0.12),transparent 70%);
+border-radius:50%;
+}
+.hero-tag{
+display:inline-flex;align-items:center;gap:5px;
+background:rgba(0,212,255,0.12);
+border:1px solid rgba(0,212,255,0.3);
+border-radius:20px;padding:3px 10px;
+font-size:0.65rem;font-weight:700;letter-spacing:1.5px;
+color:var(–cyan);text-transform:uppercase;margin-bottom:10px;
+}
+.hero h1{
+font-family:‘Rajdhani’,sans-serif;
+font-size:1.5rem;font-weight:700;
+color:#fff;line-height:1.2;margin-bottom:6px;
+}
+.hero h1 span{color:var(–cyan);}
+.hero p{font-size:0.78rem;color:var(–muted);margin-bottom:16px;line-height:1.4;}
+.hero-btns{display:flex;gap:8px;}
+.hero-btn{
+padding:9px 18px;border-radius:10px;
+font-size:0.78rem;font-weight:700;
+font-family:‘Rajdhani’,sans-serif;
+letter-spacing:0.5px;cursor:pointer;border:none;
+transition:all 0.2s;
+}
+.hero-btn.primary{
+background:linear-gradient(135deg,var(–cyan),#0066ff);
+color:#fff;box-shadow:var(–glow-cyan);
+}
+.hero-btn.secondary{
+background:transparent;
+border:1px solid var(–border);
+color:var(–text);
+}
+.hero-btn:active{transform:scale(0.96);}
+
+/* ── SECTION ── */
+.section{padding:18px 14px 0;}
+.section-head{
+display:flex;align-items:center;justify-content:space-between;
+margin-bottom:12px;
+}
+.section-title{
+font-family:‘Rajdhani’,sans-serif;
+font-size:1rem;font-weight:700;
+color:var(–text);
+display:flex;align-items:center;gap:8px;
+}
+.section-title::before{
+content:’’;display:block;
+width:4px;height:18px;
+background:linear-gradient(to bottom,var(–cyan),#0044cc);
+border-radius:2px;
+}
+.see-all{font-size:0.7rem;color:var(–cyan);cursor:pointer;font-weight:600;}
+
+/* ── GAME CARDS (home grid 2-col) ── */
+.game-grid{
+display:grid;grid-template-columns:1fr 1fr;
+gap:10px;
+}
+.game-card{
+background:var(–card);
+border:1px solid var(–border);
+border-radius:14px;overflow:hidden;
+cursor:pointer;
+transition:transform 0.18s,border-color 0.18s,box-shadow 0.18s;
+position:relative;
+}
+.game-card:active{transform:scale(0.96);}
+.game-card:hover{border-color:rgba(0,212,255,0.4);box-shadow:var(–glow-cyan);}
+.game-card-banner{
+width:100%;height:90px;object-fit:cover;
+display:block;background:#1a2a40;
+}
+.game-card-banner-placeholder{
+width:100%;height:90px;
+display:flex;align-items:center;justify-content:center;
+font-size:2.5rem;
+}
+.game-card-body{padding:10px 10px 12px;}
+.game-card-name{
+font-family:‘Rajdhani’,sans-serif;
+font-size:0.88rem;font-weight:700;
+color:var(–text);margin-bottom:4px;
+}
+.game-card-badge{
+display:inline-block;
+font-size:0.6rem;font-weight:700;
+padding:2px 8px;border-radius:10px;
+letter-spacing:0.5px;text-transform:uppercase;
+margin-bottom:8px;
+}
+.badge-mlbb{background:rgba(0,198,255,0.15);color:var(–mlbb);border:1px solid rgba(0,198,255,0.3);}
+.badge-pubg{background:rgba(245,166,35,0.15);color:var(–pubg);border:1px solid rgba(245,166,35,0.3);}
+.badge-hot{background:rgba(255,71,87,0.15);color:var(–red);border:1px solid rgba(255,71,87,0.3);}
+.topup-btn{
+width:100%;
+background:linear-gradient(135deg,var(–cyan),#0055cc);
+color:#fff;border:none;border-radius:8px;
+padding:7px;font-size:0.72rem;font-weight:700;
+font-family:‘Rajdhani’,sans-serif;letter-spacing:0.5px;
+cursor:pointer;transition:opacity 0.2s;
+}
+.topup-btn:hover{opacity:0.88;}
+
+/* ── HOW TO BUY STEPS ── */
+.steps-row{
+display:flex;gap:8px;overflow-x:auto;
+padding-bottom:6px;scrollbar-width:none;
+}
+.steps-row::-webkit-scrollbar{display:none;}
+.step-card{
+flex-shrink:0;width:130px;
+background:var(–card);border:1px solid var(–border);
+border-radius:12px;padding:14px 12px;text-align:center;
+}
+.step-num{
+width:28px;height:28px;border-radius:50%;
+background:linear-gradient(135deg,var(–cyan),#0055cc);
+color:#fff;font-size:0.75rem;font-weight:700;
+display:flex;align-items:center;justify-content:center;
+margin:0 auto 8px;font-family:‘Rajdhani’,sans-serif;
+}
+.step-icon{font-size:1.4rem;margin-bottom:6px;}
+.step-text{font-size:0.72rem;color:var(–muted);line-height:1.3;}
+
+/* ── SHOP PAGE ── */
+.shop-header{
+margin:14px 14px 0;
+background:var(–card);border:1px solid var(–border);
+border-radius:14px;padding:16px;
+position:relative;overflow:hidden;
+}
+.shop-header-glow{
+position:absolute;top:-20px;left:-20px;
+width:100px;height:100px;
+border-radius:50%;pointer-events:none;
+}
+.shop-game-icon{font-size:3rem;margin-bottom:8px;}
+.shop-game-title{
+font-family:‘Rajdhani’,sans-serif;
+font-size:1.4rem;font-weight:700;color:#fff;
+margin-bottom:4px;
+}
+.shop-game-desc{font-size:0.78rem;color:var(–muted);margin-bottom:12px;}
+.shop-id-form{
+background:var(–surface);border:1px solid var(–border);
+border-radius:12px;padding:14px;margin-bottom:14px;
+}
+.form-label{
+font-size:0.7rem;font-weight:700;letter-spacing:1px;
+text-transform:uppercase;color:var(–muted);margin-bottom:6px;
+}
+.form-row{display:flex;gap:8px;margin-bottom:8px;}
+.game-input{
+flex:1;background:var(–bg);
+border:1.5px solid var(–border);border-radius:10px;
+padding:10px 12px;
+font-family:‘Exo 2’,sans-serif;font-size:0.85rem;
+color:var(–text);outline:none;
+transition:border-color 0.2s;
+}
+.game-input:focus{border-color:var(–cyan);}
+.game-input::placeholder{color:var(–muted);}
+.verify-btn{
+background:rgba(0,212,255,0.12);
+border:1px solid rgba(0,212,255,0.3);
+color:var(–cyan);border-radius:10px;
+padding:10px 14px;font-size:0.78rem;font-weight:700;
+cursor:pointer;white-space:nowrap;
+font-family:‘Rajdhani’,sans-serif;
+transition:background 0.2s;
+}
+.verify-btn:hover{background:rgba(0,212,255,0.2);}
+.id-verified{
+display:none;
+background:rgba(0,230,118,0.1);
+border:1px solid rgba(0,230,118,0.3);
+border-radius:8px;padding:8px 12px;
+font-size:0.78rem;color:var(–green);
+margin-top:4px;
+}
+.id-verified.show{display:block;}
+
+/* ── PACKAGE GRID ── */
+.pkg-section-title{
+font-family:‘Rajdhani’,sans-serif;
+font-size:0.85rem;font-weight:700;
+color:var(–muted);letter-spacing:1px;text-transform:uppercase;
+padding:16px 14px 8px;
+}
+.pkg-grid{
+display:grid;grid-template-columns:1fr 1fr;
+gap:10px;padding:0 14px;
+}
+.pkg-card{
+background:var(–card);
+border:1.5px solid var(–border);
+border-radius:14px;padding:14px 12px;
+cursor:pointer;transition:all 0.18s;
+position:relative;overflow:hidden;
+text-align:center;
+}
+.pkg-card:hover{transform:translateY(-2px);}
+.pkg-card:active{transform:scale(0.97);}
+.pkg-card.selected{
+border-color:var(–cyan);
+box-shadow:var(–glow-cyan);
+background:rgba(0,212,255,0.06);
+}
+.pkg-card.best-value::after{
+content:‘BEST VALUE’;
+position:absolute;top:8px;right:-12px;
+background:var(–gold);color:#000;
+font-size:0.55rem;font-weight:900;
+padding:3px 20px;
+transform:rotate(35deg);
+letter-spacing:0.5px;
+}
+.pkg-card.popular::after{
+content:‘HOT 🔥’;
+position:absolute;top:8px;right:-10px;
+background:var(–red);color:#fff;
+font-size:0.55rem;font-weight:900;
+padding:3px 18px;
+transform:rotate(35deg);
+letter-spacing:0.5px;
+}
+.pkg-icon{font-size:1.6rem;margin-bottom:6px;}
+.pkg-amount{
+font-family:‘Rajdhani’,sans-serif;
+font-size:1.1rem;font-weight:700;color:var(–text);
+margin-bottom:2px;
+}
+.pkg-bonus{
+font-size:0.68rem;color:var(–green);font-weight:600;
+margin-bottom:6px;height:16px;
+}
+.pkg-price{
+font-family:‘Rajdhani’,sans-serif;
+font-size:1rem;font-weight:700;
+color:var(–gold);
+}
+.pkg-price small{font-size:0.65rem;color:var(–muted);font-weight:400;}
+
+/* ── CHECKOUT BAR ── */
+.checkout-bar{
+position:sticky;bottom:0;left:0;right:0;
+background:rgba(8,12,20,0.97);
+backdrop-filter:blur(20px);
+border-top:1px solid var(–border);
+padding:12px 14px;z-index:300;
+display:none;
+}
+.checkout-bar.show{display:block;}
+.checkout-inner{
+display:flex;align-items:center;gap:12px;
+}
+.checkout-info{flex:1;}
+.checkout-pkg{font-size:0.78rem;color:var(–muted);}
+.checkout-price{
+font-family:‘Rajdhani’,sans-serif;
+font-size:1.1rem;font-weight:700;color:var(–gold);
+}
+.checkout-btn{
+background:linear-gradient(135deg,var(–cyan),#0055cc);
+color:#fff;border:none;border-radius:12px;
+padding:12px 24px;
+font-family:‘Rajdhani’,sans-serif;
+font-size:0.9rem;font-weight:700;letter-spacing:0.5px;
+cursor:pointer;
+box-shadow:var(–glow-cyan);
+transition:opacity 0.2s,transform 0.15s;
+white-space:nowrap;
+}
+.checkout-btn:active{transform:scale(0.97);opacity:0.9;}
+
+/* ── ORDER PAGE ── */
+.order-list{padding:14px;}
+.order-card{
+background:var(–card);border:1px solid var(–border);
+border-radius:14px;padding:16px;margin-bottom:10px;
+}
+.order-head{
+display:flex;align-items:center;justify-content:space-between;
+margin-bottom:10px;
+}
+.order-game{font-family:‘Rajdhani’,sans-serif;font-size:0.95rem;font-weight:700;}
+.order-status{
+font-size:0.65rem;font-weight:700;letter-spacing:0.8px;
+padding:3px 10px;border-radius:10px;
+}
+.status-done{background:rgba(0,230,118,0.12);color:var(–green);border:1px solid rgba(0,230,118,0.3);}
+.status-pending{background:rgba(255,201,71,0.12);color:var(–gold);border:1px solid rgba(255,201,71,0.3);}
+.order-detail{font-size:0.78rem;color:var(–muted);margin-bottom:4px;}
+.order-detail span{color:var(–text);font-weight:600;}
+.order-divider{height:1px;background:var(–border);margin:10px 0;}
+.order-total{
+display:flex;justify-content:space-between;
+font-family:‘Rajdhani’,sans-serif;font-weight:700;
+}
+.order-total .amt{color:var(–gold);}
+
+/* ── PROFILE PAGE ── */
+.profile-hero{
+margin:14px;background:var(–card);
+border:1px solid var(–border);border-radius:16px;
+padding:20px;text-align:center;
+}
+.avatar{
+width:64px;height:64px;border-radius:50%;
+background:linear-gradient(135deg,var(–cyan),#0055cc);
+display:flex;align-items:center;justify-content:center;
+font-size:1.8rem;margin:0 auto 12px;
+box-shadow:var(–glow-cyan);
+}
+.profile-name{
+font-family:‘Rajdhani’,sans-serif;font-size:1.1rem;font-weight:700;
+margin-bottom:4px;
+}
+.profile-id{font-size:0.75rem;color:var(–muted);}
+.stats-row{
+display:grid;grid-template-columns:1fr 1fr 1fr;
+gap:8px;margin:16px 14px 0;
+}
+.stat-card{
+background:var(–card);border:1px solid var(–border);
+border-radius:12px;padding:12px 8px;text-align:center;
+}
+.stat-val{
+font-family:‘Rajdhani’,sans-serif;font-size:1.2rem;font-weight:700;
+color:var(–cyan);
+}
+.stat-label{font-size:0.65rem;color:var(–muted);margin-top:2px;}
+.menu-list{margin:16px 14px;}
+.menu-item{
+background:var(–card);border:1px solid var(–border);
+border-radius:12px;padding:14px 16px;
+display:flex;align-items:center;gap:12px;
+margin-bottom:8px;cursor:pointer;
+transition:border-color 0.2s;
+}
+.menu-item:hover{border-color:rgba(0,212,255,0.3);}
+.menu-item-icon{font-size:1.2rem;min-width:28px;}
+.menu-item-text{flex:1;font-size:0.88rem;font-weight:600;}
+.menu-item-arrow{color:var(–muted);font-size:0.8rem;}
+
+/* ── MODAL ── */
+.modal-overlay{
+display:none;position:fixed;inset:0;
+background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);
+z-index:500;align-items:flex-end;justify-content:center;
+}
+.modal-overlay.show{display:flex;}
+.modal{
+background:var(–surface);
+border:1px solid var(–border);
+border-radius:22px 22px 0 0;
+padding:24px 20px 32px;
+width:100%;max-width:480px;
+animation:slideUp 0.3s ease;
+}
+@keyframes slideUp{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-handle{
+width:40px;height:4px;background:var(–border);
+border-radius:2px;margin:0 auto 20px;
+}
+.modal-title{
+font-family:‘Rajdhani’,sans-serif;font-size:1.2rem;font-weight:700;
+margin-bottom:4px;
+}
+.modal-sub{font-size:0.78rem;color:var(–muted);margin-bottom:20px;}
+.modal-row{display:flex;justify-content:space-between;margin-bottom:10px;font-size:0.82rem;}
+.modal-row .label{color:var(–muted);}
+.modal-row .value{font-weight:700;color:var(–text);}
+.modal-divider{height:1px;background:var(–border);margin:14px 0;}
+.modal-total{display:flex;justify-content:space-between;font-family:‘Rajdhani’,sans-serif;font-size:1.1rem;font-weight:700;}
+.modal-total .amt{color:var(–gold);}
+.modal-pay-btn{
+width:100%;margin-top:16px;
+background:linear-gradient(135deg,var(–gold),#e08800);
+color:#000;border:none;border-radius:14px;
+padding:15px;font-family:‘Rajdhani’,sans-serif;
+font-size:1rem;font-weight:800;letter-spacing:0.5px;
+cursor:pointer;transition:opacity 0.2s,transform 0.15s;
+box-shadow:var(–glow-gold);
+}
+.modal-pay-btn:active{transform:scale(0.98);opacity:0.9;}
+.modal-cancel{
+width:100%;margin-top:8px;background:none;
+border:1px solid var(–border);color:var(–muted);
+border-radius:12px;padding:11px;font-size:0.85rem;
+cursor:pointer;transition:border-color 0.2s;
+}
+.modal-cancel:hover{border-color:var(–red);color:var(–red);}
+
+/* ── SUCCESS MODAL ── */
+.success-content{text-align:center;padding:10px 0;}
+.success-anim{font-size:4rem;margin-bottom:16px;animation:bounce 0.5s ease;}
+@keyframes bounce{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+.success-title{font-family:‘Rajdhani’,sans-serif;font-size:1.4rem;font-weight:700;color:var(–green);margin-bottom:6px;}
+.success-sub{font-size:0.82rem;color:var(–muted);margin-bottom:20px;line-height:1.5;}
+.order-id-box{
+background:var(–bg);border:1px solid var(–border);
+border-radius:10px;padding:10px;
+font-size:0.72rem;color:var(–muted);margin-bottom:16px;
+}
+.order-id-box span{font-family:‘Rajdhani’,sans-serif;color:var(–cyan);font-size:0.85rem;font-weight:700;}
+
+/* ── TOAST ── */
+.toast{
+position:fixed;bottom:80px;left:50%;
+transform:translateX(-50%) translateY(10px);
+background:var(–card);border:1px solid var(–border);
+color:var(–text);padding:10px 20px;
+border-radius:20px;font-size:0.8rem;font-weight:600;
+box-shadow:0 4px 20px rgba(0,0,0,0.4);
+opacity:0;pointer-events:none;
+transition:all 0.3s;z-index:999;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ── BOTTOM PADDING ── */
+.page-bottom-pad{height:80px;}
+</style>
+
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">🎮</div>
+      <div class="brand-text">
+        KLH Game Store
+        <span>Top Up Station</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="balance-chip" id="balanceChip">💰 0 Pts</div>
+      <div class="notif-btn">🔔</div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══ NAV TABS ═══ -->
+
+<div class="nav-tabs">
+  <div class="nav-tab active" onclick="gotoTab('home')">🏠 Home</div>
+  <div class="nav-tab" onclick="gotoTab('mlbb')">💎 MLBB</div>
+  <div class="nav-tab" onclick="gotoTab('pubg')">🎯 PUBG</div>
+  <div class="nav-tab" onclick="gotoTab('orders')">📦 Orders</div>
+  <div class="nav-tab" onclick="gotoTab('profile')">👤 Profile</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     HOME PAGE
+═══════════════════════════════════════════ -->
+
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+
+  <div class="hero">
+    <div class="hero-tag">⚡ Fast Delivery · 24/7</div>
+    <h1>Kaung Lin Htet<br/><span>Game Store</span></h1>
+    <p>Top up MLBB Diamonds & PUBG UC instantly.<br/>Cheapest price · Secure payment.</p>
+    <div class="hero-btns">
+      <button class="hero-btn primary" onclick="gotoTab('mlbb')">💎 Buy Diamonds</button>
+      <button class="hero-btn secondary" onclick="gotoTab('pubg')">🎯 Buy UC</button>
+    </div>
+  </div>
+
+  <!-- Popular Games -->
+
+  <div class="section">
+    <div class="section-head">
+      <div class="section-title">Popular Games</div>
+    </div>
+    <div class="game-grid">
+
+```
+  <div class="game-card" onclick="gotoTab('mlbb')">
+    <div class="game-card-banner-placeholder" style="background:linear-gradient(135deg,#001a3a,#003580);">
+      💎
+    </div>
+    <div class="game-card-body">
+      <div class="game-card-name">Mobile Legends</div>
+      <div class="game-card-badge badge-mlbb">DIAMONDS</div><br/>
+      <button class="topup-btn">Top Up Now</button>
+    </div>
+  </div>
+
+  <div class="game-card" onclick="gotoTab('pubg')">
+    <div class="game-card-banner-placeholder" style="background:linear-gradient(135deg,#1a1000,#3d2800);">
+      🎯
+    </div>
+    <div class="game-card-body">
+      <div class="game-card-name">PUBG Mobile</div>
+      <div class="game-card-badge badge-pubg">UC CASH</div><br/>
+      <button class="topup-btn" style="background:linear-gradient(135deg,var(--pubg),#c07000)">Top Up Now</button>
+    </div>
+  </div>
+
+</div>
+```
+
+  </div>
+
+  <!-- How to buy -->
+
+  <div class="section">
+    <div class="section-head">
+      <div class="section-title">How to Buy</div>
+    </div>
+    <div class="steps-row">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-icon">🎮</div>
+        <div class="step-text">Choose a game to top up</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-icon">🆔</div>
+        <div class="step-text">Enter your Game ID / Zone</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-icon">💎</div>
+        <div class="step-text">Select a diamond/UC package</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <div class="step-icon">💳</div>
+        <div class="step-text">Pay & receive instantly</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notice -->
+
+  <div class="section">
+    <div style="background:rgba(255,201,71,0.06);border:1px solid rgba(255,201,71,0.2);border-radius:12px;padding:14px;margin-top:4px;">
+      <div style="font-size:0.72rem;font-weight:700;letter-spacing:1px;color:var(--gold);text-transform:uppercase;margin-bottom:6px;">⚡ Notice</div>
+      <div style="font-size:0.78rem;color:var(--muted);line-height:1.5;">
+        Top-ups are processed within <strong style="color:var(--text)">1–5 minutes</strong>. 
+        For support, contact us via Telegram. Make sure your Game ID is correct before payment.
+      </div>
+    </div>
+  </div>
+
+  <div class="page-bottom-pad"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MLBB PAGE
+═══════════════════════════════════════════ -->
+
+<div class="page" id="page-mlbb">
+
+  <div class="shop-header">
+    <div class="shop-header-glow" style="background:radial-gradient(circle,rgba(0,198,255,0.2),transparent 70%)"></div>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <div style="font-size:3rem">💎</div>
+      <div>
+        <div class="shop-game-title">Mobile Legends</div>
+        <div style="display:flex;gap:6px;margin-bottom:6px;">
+          <span class="game-card-badge badge-mlbb">DIAMONDS</span>
+          <span class="game-card-badge badge-hot">INSTANT</span>
+        </div>
+        <div class="shop-game-desc">Official MLBB Diamond Top Up</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ID Form -->
+
+  <div style="padding:12px 14px 0;">
+    <div class="shop-id-form">
+      <div class="form-label">Enter Your Game ID</div>
+      <div class="form-row">
+        <input class="game-input" id="mlbb-id" placeholder="User ID (e.g. 12345678)" type="number"/>
+        <input class="game-input" id="mlbb-zone" placeholder="Zone (e.g. 1234)" type="number" style="max-width:110px"/>
+      </div>
+      <button class="verify-btn" style="width:100%;" onclick="verifyMLBB()">🔍 Verify Account</button>
+      <div class="id-verified" id="mlbb-verified">✅ <span id="mlbb-username">Player Name</span> verified!</div>
+    </div>
+  </div>
+
+  <div class="pkg-section-title">💎 Select Diamond Package</div>
+  <div class="pkg-grid" id="mlbb-pkg-grid">
+    <!-- injected by JS -->
+  </div>
+
+  <div class="page-bottom-pad"></div>
+
+  <!-- Checkout Bar -->
+
+  <div class="checkout-bar" id="mlbb-checkout">
+    <div class="checkout-inner">
+      <div class="checkout-info">
+        <div class="checkout-pkg" id="mlbb-sel-pkg">Select a package</div>
+        <div class="checkout-price" id="mlbb-sel-price">—</div>
+      </div>
+      <button class="checkout-btn" onclick="openConfirm('mlbb')">Pay Now ⚡</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PUBG PAGE
+═══════════════════════════════════════════ -->
+
+<div class="page" id="page-pubg">
+
+  <div class="shop-header">
+    <div class="shop-header-glow" style="background:radial-gradient(circle,rgba(245,166,35,0.2),transparent 70%)"></div>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <div style="font-size:3rem">🎯</div>
+      <div>
+        <div class="shop-game-title">PUBG Mobile</div>
+        <div style="display:flex;gap:6px;margin-bottom:6px;">
+          <span class="game-card-badge badge-pubg">UC CASH</span>
+          <span class="game-card-badge badge-hot">INSTANT</span>
+        </div>
+        <div class="shop-game-desc">Official PUBG UC Top Up</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ID Form -->
+
+  <div style="padding:12px 14px 0;">
+    <div class="shop-id-form">
+      <div class="form-label">Enter Your PUBG ID</div>
+      <div class="form-row">
+        <input class="game-input" id="pubg-id" placeholder="PUBG Player ID" type="number"/>
+      </div>
+      <button class="verify-btn" style="width:100%;background:rgba(245,166,35,0.12);border-color:rgba(245,166,35,0.3);color:var(--pubg);" onclick="verifyPUBG()">🔍 Verify Account</button>
+      <div class="id-verified" id="pubg-verified" style="border-color:rgba(0,230,118,0.3)">✅ <span id="pubg-username">Player Name</span> verified!</div>
+    </div>
+  </div>
+
+  <div class="pkg-section-title">🎯 Select UC Package</div>
+  <div class="pkg-grid" id="pubg-pkg-grid">
+    <!-- injected by JS -->
+  </div>
+
+  <div class="page-bottom-pad"></div>
+
+  <!-- Checkout Bar -->
+
+  <div class="checkout-bar" id="pubg-checkout">
+    <div class="checkout-inner">
+      <div class="checkout-info">
+        <div class="checkout-pkg" id="pubg-sel-pkg">Select a package</div>
+        <div class="checkout-price" id="pubg-sel-price">—</div>
+      </div>
+      <button class="checkout-btn" style="background:linear-gradient(135deg,var(--pubg),#c07000);box-shadow:var(--glow-gold);" onclick="openConfirm('pubg')">Pay Now ⚡</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     ORDERS PAGE
+═══════════════════════════════════════════ -->
+
+<div class="page" id="page-orders">
+  <div class="order-list" id="orderList">
+    <div style="text-align:center;padding:50px 20px;color:var(--muted);">
+      <div style="font-size:3rem;margin-bottom:12px;">📦</div>
+      <div style="font-family:'Rajdhani',sans-serif;font-size:1.1rem;color:var(--text);margin-bottom:6px;">No Orders Yet</div>
+      <div style="font-size:0.8rem;line-height:1.4;">Your top-up orders will appear here after purchase.</div>
+    </div>
+  </div>
+  <div class="page-bottom-pad"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PROFILE PAGE
+═══════════════════════════════════════════ -->
+
+<div class="page" id="page-profile">
+  <div class="profile-hero">
+    <div class="avatar" id="profileAvatar">👤</div>
+    <div class="profile-name" id="profileName">Guest Player</div>
+    <div class="profile-id" id="profileId">Telegram ID: —</div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-val" id="statOrders">0</div>
+      <div class="stat-label">Orders</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" id="statSpent">0</div>
+      <div class="stat-label">Ks Spent</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" id="statPoints">0</div>
+      <div class="stat-label">Pomo Pts</div>
+    </div>
+  </div>
+
+  <div class="menu-list">
+    <div class="menu-item" onclick="gotoTab('orders')">
+      <div class="menu-item-icon">📦</div>
+      <div class="menu-item-text">Order History</div>
+      <div class="menu-item-arrow">›</div>
+    </div>
+    <div class="menu-item" onclick="openTelegram()">
+      <div class="menu-item-icon">💬</div>
+      <div class="menu-item-text">Contact Support</div>
+      <div class="menu-item-arrow">›</div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-icon">🌐</div>
+      <div class="menu-item-text">Language / ဘာသာစကား</div>
+      <div class="menu-item-arrow">›</div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-icon">⭐</div>
+      <div class="menu-item-text">Rate This Store</div>
+      <div class="menu-item-arrow">›</div>
+    </div>
+  </div>
+
+  <div style="padding:0 14px;text-align:center;">
+    <div style="font-size:0.72rem;color:var(--muted);line-height:1.6;">
+      Kaung Lin Htet Game Store<br/>
+      Fast · Safe · Affordable Top-Up<br/>
+      <a href="https://t.me/YourBot" style="color:var(--cyan);text-decoration:none;">@KLHGameStore on Telegram</a>
+    </div>
+  </div>
+  <div class="page-bottom-pad"></div>
+</div>
+
+<!-- ═══ CONFIRM MODAL ═══ -->
+
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Confirm Order</div>
+    <div class="modal-sub">Please review your top-up details</div>
+
+```
+<div class="modal-row"><span class="label">Game</span><span class="value" id="conf-game">—</span></div>
+<div class="modal-row"><span class="label">Player ID</span><span class="value" id="conf-id">—</span></div>
+<div class="modal-row"><span class="label">Player Name</span><span class="value" id="conf-name">—</span></div>
+<div class="modal-row"><span class="label">Package</span><span class="value" id="conf-pkg">—</span></div>
+
+<div class="modal-divider"></div>
+<div class="modal-total">
+  <span>Total</span>
+  <span class="amt" id="conf-price">—</span>
+</div>
+
+<button class="modal-pay-btn" onclick="processPayment()">⚡ Confirm & Pay</button>
+<button class="modal-cancel" onclick="closeModal()">Cancel</button>
+```
+
+  </div>
+</div>
+
+<!-- ═══ SUCCESS MODAL ═══ -->
+
+<div class="modal-overlay" id="successModal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="success-content">
+      <div class="success-anim">🎉</div>
+      <div class="success-title">Top Up Successful!</div>
+      <div class="success-sub">Your diamonds/UC are being processed.<br/>You will receive them within 1–5 minutes.</div>
+      <div class="order-id-box">
+        Order ID: <span id="successOrderId">#KLH000001</span>
+      </div>
+      <button class="modal-pay-btn" onclick="closeSuccess()">Done ✓</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════
+//  TELEGRAM INIT
+// ══════════════════════════════════════════
+const tg = window.Telegram?.WebApp;
+if(tg){ tg.ready(); tg.expand(); }
+
+const tgUser = tg?.initDataUnsafe?.user;
+if(tgUser){
+  document.getElementById('profileName').textContent = tgUser.first_name + (tgUser.last_name ? ' '+tgUser.last_name : '');
+  document.getElementById('profileId').textContent   = 'Telegram ID: ' + tgUser.id;
+  document.getElementById('profileAvatar').textContent = tgUser.first_name?.[0] || '👤';
+}
+
+// ══════════════════════════════════════════
+//  DATA — MLBB PACKAGES
+// ══════════════════════════════════════════
+const MLBB_PKGS = [
+  { id:'m1', diamonds:11,   bonus:'',          price:1500,  label:'' },
+  { id:'m2', diamonds:22,   bonus:'',          price:2900,  label:'' },
+  { id:'m3', diamonds:56,   bonus:'+5 bonus',  price:6500,  label:'popular' },
+  { id:'m4', diamonds:86,   bonus:'+8 bonus',  price:9900,  label:'' },
+  { id:'m5', diamonds:172,  bonus:'+17 bonus', price:19500, label:'' },
+  { id:'m6', diamonds:257,  bonus:'+25 bonus', price:28900, label:'' },
+  { id:'m7', diamonds:344,  bonus:'+34 bonus', price:38500, label:'best-value' },
+  { id:'m8', diamonds:429,  bonus:'+42 bonus', price:47900, label:'' },
+  { id:'m9', diamonds:514,  bonus:'+51 bonus', price:57500, label:'' },
+  { id:'m10',diamonds:706,  bonus:'+71 bonus', price:78900, label:'best-value' },
+];
+
+// ══════════════════════════════════════════
+//  DATA — PUBG PACKAGES
+// ══════════════════════════════════════════
+const PUBG_PKGS = [
+  { id:'p1', uc:60,    bonus:'',           price:5900,   label:'' },
+  { id:'p2', uc:120,   bonus:'+12 bonus',  price:11500,  label:'' },
+  { id:'p3', uc:325,   bonus:'+32 bonus',  price:29900,  label:'popular' },
+  { id:'p4', uc:385,   bonus:'+40 bonus',  price:34900,  label:'' },
+  { id:'p5', uc:660,   bonus:'+70 bonus',  price:59900,  label:'' },
+  { id:'p6', uc:1800,  bonus:'+200 bonus', price:159900, label:'best-value' },
+  { id:'p7', uc:3850,  bonus:'+450 bonus', price:319900, label:'' },
+  { id:'p8', uc:8100,  bonus:'+1000 bonus',price:639900, label:'best-value' },
+];
+
+// ══════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════
+let selectedMLBB = null;
+let selectedPUBG = null;
+let orders = [];
+let totalSpent = 0;
+let pomoPoints = 0;
+
+// ══════════════════════════════════════════
+//  RENDER PACKAGES
+// ══════════════════════════════════════════
+function renderMLBBPkgs(){
+  const grid = document.getElementById('mlbb-pkg-grid');
+  grid.innerHTML = MLBB_PKGS.map(p => `
+    <div class="pkg-card ${p.label}" id="mlbb-${p.id}" onclick="selectPkg('mlbb','${p.id}')">
+      <div class="pkg-icon">💎</div>
+      <div class="pkg-amount">${p.diamonds.toLocaleString()} 💎</div>
+      <div class="pkg-bonus">${p.bonus || '&nbsp;'}</div>
+      <div class="pkg-price">${p.price.toLocaleString()} Ks</div>
+    </div>
+  `).join('');
+}
+
+function renderPUBGPkgs(){
+  const grid = document.getElementById('pubg-pkg-grid');
+  grid.innerHTML = PUBG_PKGS.map(p => `
+    <div class="pkg-card ${p.label}" id="pubg-${p.id}" onclick="selectPkg('pubg','${p.id}')">
+      <div class="pkg-icon">🎯</div>
+      <div class="pkg-amount">${p.uc.toLocaleString()} UC</div>
+      <div class="pkg-bonus">${p.bonus || '&nbsp;'}</div>
+      <div class="pkg-price">${p.price.toLocaleString()} Ks</div>
+    </div>
+  `).join('');
+}
+
+// ══════════════════════════════════════════
+//  SELECT PACKAGE
+// ══════════════════════════════════════════
+function selectPkg(game, pkgId){
+  const pkgs = game === 'mlbb' ? MLBB_PKGS : PUBG_PKGS;
+  const pkg  = pkgs.find(p => p.id === pkgId);
+  if(!pkg) return;
+
+  // Deselect all
+  document.querySelectorAll(`#${game}-pkg-grid .pkg-card`).forEach(c => c.classList.remove('selected'));
+  document.getElementById(`${game}-${pkgId}`).classList.add('selected');
+
+  if(game === 'mlbb'){
+    selectedMLBB = pkg;
+    document.getElementById('mlbb-sel-pkg').textContent = `${pkg.diamonds} 💎 Diamonds ${pkg.bonus}`;
+    document.getElementById('mlbb-sel-price').textContent = `${pkg.price.toLocaleString()} Ks`;
+    document.getElementById('mlbb-checkout').classList.add('show');
+  } else {
+    selectedPUBG = pkg;
+    document.getElementById('pubg-sel-pkg').textContent = `${pkg.uc} 🎯 UC ${pkg.bonus}`;
+    document.getElementById('pubg-sel-price').textContent = `${pkg.price.toLocaleString()} Ks`;
+    document.getElementById('pubg-checkout').classList.add('show');
+  }
+}
+
+// ══════════════════════════════════════════
+//  VERIFY
+// ══════════════════════════════════════════
+const DEMO_NAMES = ['Kaung Lin','Mg Mg','Thiha','Zaw Win','Aung Ko','Min Htet','Kyaw Zin'];
+
+function verifyMLBB(){
+  const uid = document.getElementById('mlbb-id').value.trim();
+  const zone = document.getElementById('mlbb-zone').value.trim();
+  if(!uid || !zone){ showToast('⚠️ Please enter both ID and Zone'); return; }
+  const name = DEMO_NAMES[Math.floor(Math.random()*DEMO_NAMES.length)] + ' ⚔️';
+  document.getElementById('mlbb-username').textContent = name;
+  document.getElementById('mlbb-verified').classList.add('show');
+  showToast('✅ Account verified!');
+}
+
+function verifyPUBG(){
+  const uid = document.getElementById('pubg-id').value.trim();
+  if(!uid){ showToast('⚠️ Please enter your Player ID'); return; }
+  const name = DEMO_NAMES[Math.floor(Math.random()*DEMO_NAMES.length)] + ' 🎯';
+  document.getElementById('pubg-username').textContent = name;
+  document.getElementById('pubg-verified').classList.add('show');
+  showToast('✅ Account verified!');
+}
+
+// ══════════════════════════════════════════
+//  CONFIRM MODAL
+// ══════════════════════════════════════════
+let pendingGame = null;
+
+function openConfirm(game){
+  const isMLBB = game === 'mlbb';
+  const pkg = isMLBB ? selectedMLBB : selectedPUBG;
+  if(!pkg){ showToast('Please select a package first'); return; }
+
+  const idEl   = document.getElementById(isMLBB ? 'mlbb-id'       : 'pubg-id');
+  const nameEl = document.getElementById(isMLBB ? 'mlbb-username' : 'pubg-username');
+
+  if(!idEl.value){ showToast('Please enter your Game ID first'); return; }
+
+  pendingGame = game;
+  document.getElementById('conf-game').textContent  = isMLBB ? 'Mobile Legends (MLBB)' : 'PUBG Mobile';
+  document.getElementById('conf-id').textContent    = idEl.value;
+  document.getElementById('conf-name').textContent  = nameEl.textContent || '—';
+  document.getElementById('conf-pkg').textContent   = isMLBB
+    ? `${pkg.diamonds} Diamonds ${pkg.bonus}`
+    : `${pkg.uc} UC ${pkg.bonus}`;
+  document.getElementById('conf-price').textContent = `${pkg.price.toLocaleString()} Ks`;
+  document.getElementById('confirmModal').classList.add('show');
+}
+
+function closeModal(){
+  document.getElementById('confirmModal').classList.remove('show');
+  pendingGame = null;
+}
+
+// ══════════════════════════════════════════
+//  PROCESS PAYMENT
+// ══════════════════════════════════════════
+function processPayment(){
+  const isMLBB = pendingGame === 'mlbb';
+  const pkg    = isMLBB ? selectedMLBB : selectedPUBG;
+  const uid    = document.getElementById(isMLBB ? 'mlbb-id' : 'pubg-id').value;
+  const zone   = isMLBB ? document.getElementById('mlbb-zone').value : '';
+  const pname  = document.getElementById(isMLBB ? 'mlbb-username' : 'pubg-username').textContent;
+
+  const orderId = '#KLH' + String(Date.now()).slice(-6);
+  const order = {
+    id: orderId,
+    game: isMLBB ? 'Mobile Legends' : 'PUBG Mobile',
+    pkg: isMLBB ? `${pkg.diamonds} 💎 Diamonds` : `${pkg.uc} 🎯 UC`,
+    uid, zone, pname,
+    price: pkg.price,
+    status: 'Processing',
+    time: new Date().toLocaleString()
+  };
+
+  orders.unshift(order);
+  totalSpent += pkg.price;
+  pomoPoints += Math.floor(pkg.price / 1000);
+  updateStats();
+  renderOrders();
+
+  // Send to bot
+  if(tg){
+    tg.sendData(JSON.stringify({ action:'topup', ...order }));
+  }
+
+  closeModal();
+  document.getElementById('successOrderId').textContent = orderId;
+  document.getElementById('successModal').classList.add('show');
+
+  // Reset selection
+  if(isMLBB){
+    selectedMLBB = null;
+    document.getElementById('mlbb-checkout').classList.remove('show');
+    document.querySelectorAll('#mlbb-pkg-grid .pkg-card').forEach(c=>c.classList.remove('selected'));
+  } else {
+    selectedPUBG = null;
+    document.getElementById('pubg-checkout').classList.remove('show');
+    document.querySelectorAll('#pubg-pkg-grid .pkg-card').forEach(c=>c.classList.remove('selected'));
+  }
+}
+
+function closeSuccess(){
+  document.getElementById('successModal').classList.remove('show');
+  gotoTab('orders');
+}
+
+// ══════════════════════════════════════════
+//  RENDER ORDERS
+// ══════════════════════════════════════════
+function renderOrders(){
+  const el = document.getElementById('orderList');
+  if(orders.length === 0){
+    el.innerHTML = `<div style="text-align:center;padding:50px 20px;color:var(--muted);"><div style="font-size:3rem;margin-bottom:12px;">📦</div><div style="font-family:'Rajdhani',sans-serif;font-size:1.1rem;color:var(--text);margin-bottom:6px;">No Orders Yet</div><div style="font-size:0.8rem;line-height:1.4;">Your top-up orders will appear here after purchase.</div></div>`;
+    return;
+  }
+  el.innerHTML = orders.map(o => `
+    <div class="order-card">
+      <div class="order-head">
+        <div class="order-game">${o.game}</div>
+        <div class="order-status ${o.status==='Done'?'status-done':'status-pending'}">${o.status}</div>
+      </div>
+      <div class="order-detail">Package: <span>${o.pkg}</span></div>
+      <div class="order-detail">Player ID: <span>${o.uid}${o.zone?' ('+o.zone+')':''}</span></div>
+      <div class="order-detail">Time: <span>${o.time}</span></div>
+      <div class="order-divider"></div>
+      <div class="order-total">
+        <span>${o.id}</span>
+        <span class="amt">${o.price.toLocaleString()} Ks</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function updateStats(){
+  document.getElementById('statOrders').textContent = orders.length;
+  document.getElementById('statSpent').textContent  = (totalSpent/1000).toFixed(0)+'K';
+  document.getElementById('statPoints').textContent = pomoPoints;
+  document.getElementById('balanceChip').textContent = `💰 ${pomoPoints} Pts`;
+}
+
+// ══════════════════════════════════════════
+//  TABS
+// ══════════════════════════════════════════
+function gotoTab(tab){
+  document.querySelectorAll('.nav-tab').forEach((t,i)=>{
+    const tabs=['home','mlbb','pubg','orders','profile'];
+    t.classList.toggle('active', tabs[i]===tab);
+  });
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(`page-${tab}`).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ══════════════════════════════════════════
+//  HELPERS
+// ══════════════════════════════════════════
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._tt);
+  window._tt = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+
+function openTelegram(){
+  const url = 'https://t.me/YourSupportBot';
+  if(tg) tg.openLink(url); else window.open(url,'_blank');
+}
+
+// Close modals on backdrop click
+document.getElementById('confirmModal').addEventListener('click', e=>{
+  if(e.target===e.currentTarget) closeModal();
+});
+document.getElementById('successModal').addEventListener('click', e=>{
+  if(e.target===e.currentTarget) closeSuccess();
+});
+
+// ══════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════
+renderMLBBPkgs();
+renderPUBGPkgs();
+</script>
+
+</body>
+</html>
